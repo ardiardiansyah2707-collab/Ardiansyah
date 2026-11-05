@@ -1,151 +1,908 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <meta name="theme-color" content="#101b24">
   <meta name="description" content="Portofolio biodata dan bukti belajar Matematika Informatika">
+
   <title>Portofolio Matematika Informatika</title>
-  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --bg: #101b24;
+      --panel: #172630;
+      --line: #30434c;
+      --text: #f5f0e8;
+      --muted: #c5c2cc;
+      --mint: #fefcff;
+      --lime: #eeeaef;
+      --coral: #ffffff;
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(
+          rgba(16, 27, 36, 0.75),
+          rgba(16, 27, 36, 0.85)
+        ),
+        url("aset/World-Wide-Web-Background.jpg");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+
+      color: var(--text);
+      font: 16px/1.65 "Segoe UI", Inter, system-ui, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* NAVIGASI */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #101b24ef;
+      border-bottom: 1px solid #ffffff12;
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 750;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #a5e0c155;
+      border-radius: 11px;
+      color: var(--mint);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 26px;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .navlinks a {
+      transition: .2s;
+    }
+
+    .navlinks a:hover {
+      color: var(--mint);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 94px 0 84px;
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 88px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--mint);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.55rem, 6vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      margin: 17px 0 20px;
+    }
+
+    .hero h1 span {
+      color: var(--mint);
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.07rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    /* BUTTON */
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: transparent;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .button.primary {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #14221e;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--mint);
+    }
+
+    /* BIODATA */
+
+    .profile-card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #1b2d37, #14222a);
+      box-shadow: 0 20px 70px #0002;
+    }
+
+    .profile-head {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: #a5e0c11c;
+      color: var(--mint);
+      font-weight: 850;
+      font-size: 1.3rem;
+    }
+
+    .profile-head h2 {
+      font-size: 1.08rem;
+      margin: 0;
+    }
+
+    .profile-head p {
+      color: var(--muted);
+      font-size: .89rem;
+      margin: 3px 0 0;
+    }
+
+    .profile-list {
+      display: grid;
+      gap: 13px;
+      padding-top: 18px;
+    }
+
+    .profile-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: .9rem;
+    }
+
+    .profile-row span:first-child {
+      color: var(--muted);
+    }
+
+    .profile-row span:last-child {
+      text-align: right;
+    }
+
+    /* SECTION */
+
+    .section {
+      padding: 78px 0;
+      scroll-margin-top: 88px;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .section-heading .subtitle {
+      color: var(--lime);
+      font-size: 1.08rem;
+    }
+
+    .section-heading .intro {
+      margin-top: 12px;
+    }
+
+    /* BUKTI BELAJAR */
+
+    .learning {
+      background: #14212a;
+      border-block: 1px solid #ffffff0c;
+    }
+
+    .level-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 25px 0 36px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .level-strip b {
+      color: var(--text);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    /* KALKULATOR CARD */
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      scroll-margin-top: 100px;
+    }
+
+    .tool-card {
+      min-width: 0;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      border-color: #a5e0c155;
+    }
+
+    .tool-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-top h3 {
+      margin: 0;
+      font-size: 1.16rem;
+    }
+
+    .card-top p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .number {
+      color: var(--mint);
+      font: 700 .82rem ui-monospace, Consolas, monospace;
+    }
+
+    /* INPUT */
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fields.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: .83rem;
+      color: #d4dfd9;
+      font-weight: 650;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #3a4e57;
+      border-radius: 11px;
+      padding: 10px 12px;
+      background: #101b24;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--mint);
+      box-shadow: 0 0 0 3px #a5e0c122;
+    }
+
+    .field input::placeholder {
+      color: #72827f;
+    }
+
+    /* CARD ACTION */
+
+    .card-actions {
+      margin-top: 15px;
+    }
+
+    .card-actions .button {
+      width: 100%;
+      padding: 10px;
+    }
+
+    /* HASIL KALKULATOR */
+
+    .result {
+      display: none;
+      margin-top: 15px;
+      padding: 14px 15px;
+      border: 1px solid #a5e0c148;
+      border-radius: 13px;
+      background: #a5e0c10d;
+      font-size: .93rem;
+      overflow-wrap: anywhere;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result.error {
+      border-color: #f0a88e66;
+      background: #f0a88e0d;
+    }
+
+    .result strong {
+      color: var(--mint);
+    }
+
+    .result.error strong {
+      color: var(--coral);
+    }
+
+    .steps {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    /* KONVERTER */
+
+    .base-results {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .base-item {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #101b24;
+    }
+
+    .base-item span {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .base-item strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--mint);
+      font: 700 1rem ui-monospace, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .math-note {
+      color: var(--muted);
+      font-size: .83rem;
+      margin-top: 15px;
+    }
+
+    /* TENTANG SAYA */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .about h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      margin: 10px 0 16px;
+    }
+
+    .about p {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #d7e2dc;
+      font-size: .82rem;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 25px 0;
+      border-top: 1px solid #ffffff12;
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* WARNA TEKS ASLI */
+
+    body {
+      color: #F5F0E8;
+    }
+
+    h1, h2, h3 {
+      color: #F5F0E8;
+    }
+
+    p {
+      color: #C5C2CC;
+    }
+
+    nav a {
+      color: #EAE6F0;
+    }
+
+    strong, b {
+      color: #fefcff;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 67px 0 58px;
+      }
+
+      .hero-grid,
+      .about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-card.wide {
+        grid-column: auto;
+      }
+    }
+
+    /* RESPONSIVE HP */
+
+    @media (max-width: 480px) {
+      .wrap {
+        width: min(var(--max), calc(100% - 28px));
+      }
+
+      .nav {
+        height: 64px;
+      }
+
+      .brand {
+        font-size: .88rem;
+      }
+
+      .navlinks {
+        gap: 11px;
+      }
+
+      .navlinks a {
+        font-size: .77rem;
+      }
+
+      .hero h1 {
+        font-size: 2.75rem;
+      }
+
+      .fields.three {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-card {
+        padding: 19px;
+      }
+
+      .base-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .profile-row {
+        font-size: .83rem;
+      }
+    }
+
+    /* MENGURANGI ANIMASI JIKA DIPERLUKAN */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+  <!-- NAVBAR -->
   <header class="topbar">
     <nav class="nav wrap" aria-label="Navigasi utama">
+
       <a class="brand" href="#beranda">
         <span class="brand-mark">∑</span>
         <span>Ruang Belajar</span>
       </a>
+
       <div class="navlinks">
         <a href="#beranda">Beranda</a>
+        <a href="#kalkulator">Kalkulator</a>
         <a href="#tentang">Tentang</a>
         <a href="#bukti-belajar">Bukti Belajar</a>
       </div>
+
     </nav>
   </header>
 
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero" id="beranda">
       <div class="wrap hero-grid">
+
         <div>
-          <div class="eyebrow">Portofolio mahasiswa · 2026</div>
-          <h1>Belajar matematika,<br><span>berpikir terstruktur.</span></h1>
+          <div class="eyebrow">
+            Portofolio mahasiswa · 2026
+          </div>
+
+          <h1>
+            Belajar matematika,<br>
+            <span>berpikir terstruktur.</span>
+          </h1>
+
           <p class="hero-copy">
-            Halo, saya <strong>Ardiansyah</strong>. Ini adalah ruang kecil untuk mengenal saya
+            Halo, saya <strong>Ardiansyah</strong>.
+            Ini adalah ruang kecil untuk mengenal saya
             dan melihat proses belajar saya di Matematika Informatika.
           </p>
+
           <div class="actions">
-            <a class="button primary" href="#bukti-belajar">Jelajahi bukti belajar ↘</a>
-            <a class="button" href="#tentang">Tentang saya</a>
+            <a class="button primary" href="#kalkulator">
+              Mulai Belajar →
+            </a>
+
+            <a class="button" href="#tentang">
+              Tentang Saya
+            </a>
           </div>
         </div>
 
+        <!-- BIODATA -->
         <aside class="profile-card" aria-label="Biodata singkat">
+
           <div class="profile-head">
-            <div class="avatar" aria-hidden="true">NK</div>
+            <div class="avatar" aria-hidden="true">
+              AR
+            </div>
+
             <div>
               <h2>Ardiansyah</h2>
               <p>Mahasiswa Sistem Informasi</p>
             </div>
           </div>
+
           <div class="profile-list">
-            <div class="profile-row"><span>NIM</span><span>262505020</span></div>
-            <div class="profile-row"><span>Program studi</span><span>Sistem Informasi</span></div>
-            <div class="profile-row"><span>Mata kuliah</span><span>Matematika Informatika</span></div>
+
+            <div class="profile-row">
+              <span>NIM</span>
+              <span>262505020</span>
+            </div>
+
+            <div class="profile-row">
+              <span>Program studi</span>
+              <span>Sistem Informasi</span>
+            </div>
+
+            <div class="profile-row">
+              <span>Mata kuliah</span>
+              <span>Matematika Informatika</span>
+            </div>
+
           </div>
         </aside>
+
       </div>
     </section>
 
+    <!-- BUKTI BELAJAR DAN KALKULATOR -->
     <section class="section learning" id="bukti-belajar">
       <div class="wrap">
+
         <div class="section-heading">
-          <div class="eyebrow">Catatan proses · P1–P6</div>
+
+          <div class="eyebrow">
+            Catatan proses · P1–P6
+          </div>
+
           <h2>Bukti Belajar</h2>
-          <p class="subtitle">Perjalanan belajar Matematika Informatika bersama Pa Iin, M.Kom</p>
-          <p class="intro">
-            Kumpulan kalkulator interaktif untuk mengeksplorasi pola, operasi, dan cara kerja bilangan.
+
+          <p class="subtitle">
+            Perjalanan belajar Matematika Informatika bersama Pa Iin, M.Kom
           </p>
+
+          <p class="intro">
+            Kumpulan kalkulator interaktif untuk mengeksplorasi
+            pola, operasi, dan cara kerja bilangan.
+          </p>
+
         </div>
 
         <div class="level-strip">
-          <span class="dot"></span><b>6 level</b><span>·</span>
-          <span>4 kalkulator interaktif</span><span>·</span>
+          <span class="dot"></span>
+          <b>6 level</b>
+          <span>·</span>
+          <span>4 kalkulator interaktif</span>
+          <span>·</span>
           <span>Belajar sambil mencoba</span>
         </div>
 
-        <div class="tool-grid">
+        <!-- SEMUA KALKULATOR -->
+        <div class="tool-grid" id="kalkulator">
+
+          <!-- KALKULATOR MODULO -->
           <article class="tool-card">
+
             <div class="card-top">
               <div>
                 <h3>Kalkulator Modulo</h3>
-                <p>Temukan sisa pembagian, termasuk untuk bilangan negatif.</p>
+                <p>
+                  Temukan sisa pembagian,
+                  termasuk untuk bilangan negatif.
+                </p>
               </div>
+
               <span class="number">01</span>
             </div>
+
             <form id="mod-form">
               <div class="fields">
+
                 <div class="field">
                   <label for="mod-a">Bilangan a</label>
-                  <input id="mod-a" inputmode="numeric" placeholder="Contoh: -17" required>
+                  <input id="mod-a" inputmode="numeric"
+                    placeholder="Contoh: -17" required>
                 </div>
+
                 <div class="field">
                   <label for="mod-m">Modulus m</label>
-                  <input id="mod-m" inputmode="numeric" placeholder="Contoh: 5" required>
+                  <input id="mod-m" inputmode="numeric"
+                    placeholder="Contoh: 5" required>
                 </div>
+
               </div>
+
               <div class="card-actions">
-                <button class="button primary" type="submit">Hitung modulo</button>
+                <button class="button primary" type="submit">
+                  Hitung Modulo
+                </button>
               </div>
             </form>
+
             <div id="mod-result" class="result" aria-live="polite"></div>
+
           </article>
 
+          <!-- PENGECEK KONGRUENSI -->
           <article class="tool-card">
+
             <div class="card-top">
               <div>
                 <h3>Pengecek Kongruensi</h3>
-                <p>Periksa kesamaan sisa atau keterbagian selisih.</p>
+                <p>
+                  Periksa kesamaan sisa atau
+                  keterbagian selisih.
+                </p>
               </div>
+
               <span class="number">02</span>
             </div>
+
             <form id="cong-form">
               <div class="fields three">
+
                 <div class="field">
                   <label for="cong-a">Bilangan a</label>
-                  <input id="cong-a" inputmode="numeric" placeholder="17" required>
+                  <input id="cong-a" inputmode="numeric"
+                    placeholder="17" required>
                 </div>
+
                 <div class="field">
                   <label for="cong-b">Bilangan b</label>
-                  <input id="cong-b" inputmode="numeric" placeholder="2" required>
+                  <input id="cong-b" inputmode="numeric"
+                    placeholder="2" required>
                 </div>
+
                 <div class="field">
                   <label for="cong-m">Modulus m</label>
-                  <input id="cong-m" inputmode="numeric" placeholder="5" required>
+                  <input id="cong-m" inputmode="numeric"
+                    placeholder="5" required>
                 </div>
+
               </div>
+
               <div class="card-actions">
-                <button class="button primary" type="submit">Periksa kongruensi</button>
+                <button class="button primary" type="submit">
+                  Periksa Kongruensi
+                </button>
               </div>
             </form>
+
             <div id="cong-result" class="result" aria-live="polite"></div>
+
           </article>
 
+          <!-- KONVERTER SISTEM BILANGAN -->
           <article class="tool-card wide">
+
             <div class="card-top">
               <div>
                 <h3>Konverter Sistem Bilangan</h3>
-                <p>Konversi bilangan ke biner, desimal, oktal, dan heksadesimal.</p>
+                <p>
+                  Konversi bilangan ke biner, desimal,
+                  oktal, dan heksadesimal.
+                </p>
               </div>
+
               <span class="number">05</span>
             </div>
+
             <form id="base-form">
+
               <div class="fields">
+
                 <div class="field">
                   <label for="base-input">Bilangan</label>
-                  <input id="base-input" placeholder="Contoh: 1010" autocomplete="off" required>
+                  <input id="base-input" placeholder="Contoh: 1010"
+                    autocomplete="off" required>
                 </div>
+
                 <div class="field">
                   <label for="base-select">Basis asal</label>
+
                   <select id="base-select">
                     <option value="2">Biner · basis 2</option>
                     <option value="10" selected>Desimal · basis 10</option>
@@ -153,79 +910,411 @@
                     <option value="16">Heksadesimal · basis 16</option>
                   </select>
                 </div>
+
               </div>
+
               <div class="card-actions">
-                <button class="button primary" type="submit">Konversi bilangan</button>
+                <button class="button primary" type="submit">
+                  Konversi Bilangan
+                </button>
               </div>
+
             </form>
+
             <div id="base-result" class="result" aria-live="polite"></div>
+
             <div id="base-output" class="base-results" hidden></div>
-            <p class="math-note">Gunakan digit yang sah untuk basis terpilih. Bilangan negatif juga didukung.</p>
+
+            <p class="math-note">
+              Gunakan digit yang sah untuk basis terpilih.
+              Bilangan negatif juga didukung.
+            </p>
+
           </article>
 
+          <!-- KOMBINATORIKA -->
           <article class="tool-card wide">
+
             <div class="card-top">
               <div>
                 <h3>Kalkulator Kombinatorika</h3>
-                <p>Bandingkan susunan yang memperhatikan urutan dengan pemilihan tanpa memperhatikan urutan.</p>
+                <p>
+                  Bandingkan susunan yang memperhatikan
+                  urutan dengan pemilihan tanpa
+                  memperhatikan urutan.
+                </p>
               </div>
+
               <span class="number">06</span>
             </div>
+
             <form id="comb-form">
+
               <div class="fields">
+
                 <div class="field">
                   <label for="comb-n">Nilai n</label>
-                  <input id="comb-n" inputmode="numeric" placeholder="Contoh: 5" required>
+                  <input id="comb-n" inputmode="numeric"
+                    placeholder="Contoh: 5" required>
                 </div>
+
                 <div class="field">
                   <label for="comb-r">Nilai r</label>
-                  <input id="comb-r" inputmode="numeric" placeholder="Contoh: 2" required>
+                  <input id="comb-r" inputmode="numeric"
+                    placeholder="Contoh: 2" required>
                 </div>
+
               </div>
+
               <div class="card-actions">
-                <button class="button primary" type="submit">Hitung permutasi & kombinasi</button>
+                <button class="button primary" type="submit">
+                  Hitung Permutasi & Kombinasi
+                </button>
               </div>
+
             </form>
+
             <div id="comb-result" class="result" aria-live="polite"></div>
-            <p class="math-note">Syarat: n dan r bilangan bulat nonnegatif serta 0 ≤ r ≤ n.</p>
+
+            <p class="math-note">
+              Syarat: n dan r bilangan bulat nonnegatif
+              serta 0 ≤ r ≤ n.
+            </p>
+
           </article>
+
         </div>
       </div>
     </section>
 
+    <!-- TENTANG SAYA -->
     <section class="section" id="tentang">
       <div class="wrap about">
+
         <div>
-          <div class="eyebrow">Sedikit tentang saya</div>
-          <h2>Rasa ingin tahu adalah awal dari pemahaman.</h2>
+          <div class="eyebrow">
+            Sedikit tentang saya
+          </div>
+
+          <h2>
+            Rasa ingin tahu adalah awal dari pemahaman.
+          </h2>
         </div>
+
         <div>
           <p>
-            Saya sedang mempelajari bagaimana konsep matematika membantu menyelesaikan persoalan
-            komputasi. Melalui proyek ini, saya mencoba mengubah materi kelas menjadi alat sederhana
-            yang bisa langsung dicoba.
+            Saya sedang mempelajari bagaimana konsep matematika
+            membantu menyelesaikan persoalan komputasi.
+            Melalui proyek ini, saya mencoba mengubah materi
+            kelas menjadi alat sederhana yang bisa langsung dicoba.
           </p>
+
           <p>
-            Bagian biodata ini masih berupa contoh. Silakan ganti nama, NIM, dan detail lain
-            agar sesuai dengan data diri kamu sebelum mengumpulkan tugas.
+            Website ini merupakan bagian dari portofolio
+            pembelajaran Matematika Informatika.
           </p>
+
           <div class="chips">
             <span class="chip">Matematika diskrit</span>
             <span class="chip">Logika komputasi</span>
             <span class="chip">Belajar dengan praktik</span>
           </div>
         </div>
+
       </div>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>© <span id="year"></span> [Nama Kamu] · Portofolio pembelajaran</span>
-      <span>Dibuat dengan rasa ingin tahu dan sedikit JavaScript.</span>
+      <span>
+        © <span id="year"></span>
+        ARDIANSYAH · Portofolio pembelajaran
+      </span>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- JAVASCRIPT -->
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // MENAMPILKAN HASIL
+    function tampilkanHasil(id, html, error = false) {
+      const elemen = $(id);
+
+      elemen.innerHTML = html;
+      elemen.classList.add("show");
+      elemen.classList.toggle("error", error);
+    }
+
+    // MEMBACA BILANGAN BULAT
+    function bacaBilanganBulat(id, nama) {
+      const teks = $(id).value.trim();
+
+      if (!/^[+-]?\d+$/.test(teks)) {
+        throw new Error(`${nama} harus berupa bilangan bulat.`);
+      }
+
+      return BigInt(teks);
+    }
+
+    // KALKULATOR MODULO
+    $("mod-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      try {
+        const a = bacaBilanganBulat("mod-a", "Bilangan a");
+        const m = bacaBilanganBulat("mod-m", "Modulus m");
+
+        if (m <= 0n) {
+          throw new Error("Modulus harus berupa bilangan bulat positif.");
+        }
+
+        const sisa = ((a % m) + m) % m;
+        const hasilBagi = (a - sisa) / m;
+
+        tampilkanHasil(
+          "mod-result",
+          `<strong>${a} mod ${m} = ${sisa}</strong>
+
+          <span class="steps">
+            Proses: ${a} = ${m} × (${hasilBagi}) + ${sisa}.
+            Sisanya adalah ${sisa}.
+          </span>`
+        );
+
+      } catch (error) {
+        tampilkanHasil(
+          "mod-result",
+          `<strong>Periksa input.</strong>
+          <span class="steps">${error.message}</span>`,
+          true
+        );
+      }
+    });
+
+    // PENGECEK KONGRUENSI
+    $("cong-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      try {
+        const a = bacaBilanganBulat("cong-a", "Bilangan a");
+        const b = bacaBilanganBulat("cong-b", "Bilangan b");
+        const m = bacaBilanganBulat("cong-m", "Modulus m");
+
+        if (m <= 0n) {
+          throw new Error("Modulus harus berupa bilangan bulat positif.");
+        }
+
+        const sisaA = ((a % m) + m) % m;
+        const sisaB = ((b % m) + m) % m;
+        const selisih = a - b;
+        const kongruen = sisaA === sisaB;
+        const sisaSelisih = ((selisih % m) + m) % m;
+
+        tampilkanHasil(
+          "cong-result",
+          `<strong>
+            ${kongruen ? "✓ KONGRUEN" : "✕ TIDAK KONGRUEN"}:
+            ${a} ${kongruen ? "≡" : "≢"} ${b} (mod ${m})
+          </strong>
+
+          <span class="steps">
+            Sisa:
+            ${a} mod ${m} = ${sisaA}
+            dan
+            ${b} mod ${m} = ${sisaB}.
+            <br>
+            Selisih a − b = ${selisih};
+            sisanya saat dibagi ${m} adalah ${sisaSelisih}.
+            <br><br>
+            ${kongruen
+              ? "Kesimpulan: Kedua bilangan kongruen karena memiliki sisa pembagian yang sama."
+              : "Kesimpulan: Kedua bilangan tidak kongruen karena memiliki sisa pembagian berbeda."
+            }
+          </span>`,
+          !kongruen
+        );
+
+      } catch (error) {
+        tampilkanHasil(
+          "cong-result",
+          `<strong>Periksa input.</strong>
+          <span class="steps">${error.message}</span>`,
+          true
+        );
+      }
+    });
+
+    // KONVERTER SISTEM BILANGAN
+    const namaBasis = {
+      2: "Biner",
+      8: "Oktal",
+      10: "Desimal",
+      16: "Heksadesimal"
+    };
+
+    function ubahKeDesimal(teks, basis) {
+      let digitTeks = teks.toLowerCase();
+      let tanda = 1n;
+
+      if (digitTeks.startsWith("-")) {
+        tanda = -1n;
+        digitTeks = digitTeks.slice(1);
+      } else if (digitTeks.startsWith("+")) {
+        digitTeks = digitTeks.slice(1);
+      }
+
+      let nilai = 0n;
+
+      for (const karakter of digitTeks) {
+        const digit = parseInt(karakter, 16);
+
+        if (!Number.isInteger(digit) || digit >= basis) {
+          throw new Error(
+            `Input tidak valid untuk basis ${basis} (${namaBasis[basis]}).`
+          );
+        }
+
+        nilai = nilai * BigInt(basis) + BigInt(digit);
+      }
+
+      return nilai * tanda;
+    }
+
+    $("base-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const hasil = $("base-result");
+      const keluaran = $("base-output");
+
+      hasil.classList.remove("show", "error");
+      keluaran.hidden = true;
+
+      try {
+        const teks = $("base-input").value.trim();
+        const basis = Number($("base-select").value);
+
+        if (!teks) {
+          throw new Error("Masukkan sebuah bilangan.");
+        }
+
+        const polaBasis = {
+          2: /^[+-]?[01]+$/,
+          8: /^[+-]?[0-7]+$/,
+          10: /^[+-]?\d+$/,
+          16: /^[+-]?[0-9a-f]+$/i
+        };
+
+        if (!polaBasis[basis].test(teks)) {
+          throw new Error(
+            `Input tidak valid untuk basis ${basis} (${namaBasis[basis]}).`
+          );
+        }
+
+        const nilai = ubahKeDesimal(teks, basis);
+
+        keluaran.innerHTML = [2, 10, 8, 16]
+          .map((basisTujuan) => `
+            <div class="base-item">
+              <span>
+                ${namaBasis[basisTujuan]} · basis ${basisTujuan}
+              </span>
+
+              <strong>
+                ${nilai.toString(basisTujuan).toUpperCase()}
+              </strong>
+            </div>
+          `)
+          .join("");
+
+        keluaran.hidden = false;
+
+        tampilkanHasil(
+          "base-result",
+          `<strong>✓ Berhasil dikonversi.</strong>
+          <span class="steps">
+            Nilai yang sama ditampilkan dalam keempat basis bilangan.
+          </span>`
+        );
+
+      } catch (error) {
+        tampilkanHasil(
+          "base-result",
+          `<strong>Periksa input.</strong>
+          <span class="steps">${error.message}</span>`,
+          true
+        );
+      }
+    });
+
+    // KALKULATOR KOMBINATORIKA
+    function faktorial(n) {
+      let hasil = 1n;
+
+      for (let i = 2n; i <= n; i++) {
+        hasil *= i;
+      }
+
+      return hasil;
+    }
+
+    $("comb-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      try {
+        const n = bacaBilanganBulat("comb-n", "n");
+        const r = bacaBilanganBulat("comb-r", "r");
+
+        if (n < 0n || r < 0n || r > n) {
+          throw new Error(
+            "Pastikan n dan r nonnegatif serta 0 ≤ r ≤ n."
+          );
+        }
+
+        if (n > 1000n) {
+          throw new Error(
+            "Untuk menjaga kinerja, nilai n maksimal 1000."
+          );
+        }
+
+        const permutasi = faktorial(n) / faktorial(n - r);
+        const kombinasi = faktorial(n) / (faktorial(r) * faktorial(n - r));
+
+        tampilkanHasil(
+          "comb-result",
+          `<strong>
+            P(${n}, ${r}) = ${permutasi}
+            <br>
+            C(${n}, ${r}) = ${kombinasi}
+          </strong>
+
+          <span class="steps">
+            Permutasi: ${n}! / (${n} − ${r})!
+            = ${permutasi}
+            (urutan diperhatikan).
+            <br>
+            Kombinasi: ${n}! / (${r}! × (${n} − ${r})!)
+            = ${kombinasi}
+            (urutan tidak diperhatikan).
+          </span>`
+        );
+
+      } catch (error) {
+        tampilkanHasil(
+          "comb-result",
+          `<strong>Periksa input.</strong>
+          <span class="steps">${error.message}</span>`,
+          true
+        );
+      }
+    });
+
+    // TAHUN OTOMATIS
+    $("year").textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
