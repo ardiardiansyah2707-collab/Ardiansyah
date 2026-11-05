@@ -1,1 +1,231 @@
-Halo, Saya Ardiansyah Mahasiswa Ma'soem University
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b24">
+  <meta name="description" content="Portofolio biodata dan bukti belajar Matematika Informatika">
+  <title>Portofolio Matematika Informatika</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda">
+        <span class="brand-mark">∑</span>
+        <span>Ruang Belajar</span>
+      </a>
+      <div class="navlinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#bukti-belajar">Bukti Belajar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Portofolio mahasiswa · 2026</div>
+          <h1>Belajar matematika,<br><span>berpikir terstruktur.</span></h1>
+          <p class="hero-copy">
+            Halo, saya <strong>Ardiansyah</strong>. Ini adalah ruang kecil untuk mengenal saya
+            dan melihat proses belajar saya di Matematika Informatika.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#bukti-belajar">Jelajahi bukti belajar ↘</a>
+            <a class="button" href="#tentang">Tentang saya</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="Biodata singkat">
+          <div class="profile-head">
+            <div class="avatar" aria-hidden="true">NK</div>
+            <div>
+              <h2>Ardiansyah</h2>
+              <p>Mahasiswa Sistem Informasi</p>
+            </div>
+          </div>
+          <div class="profile-list">
+            <div class="profile-row"><span>NIM</span><span>262505020</span></div>
+            <div class="profile-row"><span>Program studi</span><span>Sistem Informasi</span></div>
+            <div class="profile-row"><span>Mata kuliah</span><span>Matematika Informatika</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section learning" id="bukti-belajar">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Catatan proses · P1–P6</div>
+          <h2>Bukti Belajar</h2>
+          <p class="subtitle">Perjalanan belajar Matematika Informatika bersama Pa Iin, M.Kom</p>
+          <p class="intro">
+            Kumpulan kalkulator interaktif untuk mengeksplorasi pola, operasi, dan cara kerja bilangan.
+          </p>
+        </div>
+
+        <div class="level-strip">
+          <span class="dot"></span><b>6 level</b><span>·</span>
+          <span>4 kalkulator interaktif</span><span>·</span>
+          <span>Belajar sambil mencoba</span>
+        </div>
+
+        <div class="tool-grid">
+          <article class="tool-card">
+            <div class="card-top">
+              <div>
+                <h3>Kalkulator Modulo</h3>
+                <p>Temukan sisa pembagian, termasuk untuk bilangan negatif.</p>
+              </div>
+              <span class="number">01</span>
+            </div>
+            <form id="mod-form">
+              <div class="fields">
+                <div class="field">
+                  <label for="mod-a">Bilangan a</label>
+                  <input id="mod-a" inputmode="numeric" placeholder="Contoh: -17" required>
+                </div>
+                <div class="field">
+                  <label for="mod-m">Modulus m</label>
+                  <input id="mod-m" inputmode="numeric" placeholder="Contoh: 5" required>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="button primary" type="submit">Hitung modulo</button>
+              </div>
+            </form>
+            <div id="mod-result" class="result" aria-live="polite"></div>
+          </article>
+
+          <article class="tool-card">
+            <div class="card-top">
+              <div>
+                <h3>Pengecek Kongruensi</h3>
+                <p>Periksa kesamaan sisa atau keterbagian selisih.</p>
+              </div>
+              <span class="number">02</span>
+            </div>
+            <form id="cong-form">
+              <div class="fields three">
+                <div class="field">
+                  <label for="cong-a">Bilangan a</label>
+                  <input id="cong-a" inputmode="numeric" placeholder="17" required>
+                </div>
+                <div class="field">
+                  <label for="cong-b">Bilangan b</label>
+                  <input id="cong-b" inputmode="numeric" placeholder="2" required>
+                </div>
+                <div class="field">
+                  <label for="cong-m">Modulus m</label>
+                  <input id="cong-m" inputmode="numeric" placeholder="5" required>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="button primary" type="submit">Periksa kongruensi</button>
+              </div>
+            </form>
+            <div id="cong-result" class="result" aria-live="polite"></div>
+          </article>
+
+          <article class="tool-card wide">
+            <div class="card-top">
+              <div>
+                <h3>Konverter Sistem Bilangan</h3>
+                <p>Konversi bilangan ke biner, desimal, oktal, dan heksadesimal.</p>
+              </div>
+              <span class="number">05</span>
+            </div>
+            <form id="base-form">
+              <div class="fields">
+                <div class="field">
+                  <label for="base-input">Bilangan</label>
+                  <input id="base-input" placeholder="Contoh: 1010" autocomplete="off" required>
+                </div>
+                <div class="field">
+                  <label for="base-select">Basis asal</label>
+                  <select id="base-select">
+                    <option value="2">Biner · basis 2</option>
+                    <option value="10" selected>Desimal · basis 10</option>
+                    <option value="8">Oktal · basis 8</option>
+                    <option value="16">Heksadesimal · basis 16</option>
+                  </select>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="button primary" type="submit">Konversi bilangan</button>
+              </div>
+            </form>
+            <div id="base-result" class="result" aria-live="polite"></div>
+            <div id="base-output" class="base-results" hidden></div>
+            <p class="math-note">Gunakan digit yang sah untuk basis terpilih. Bilangan negatif juga didukung.</p>
+          </article>
+
+          <article class="tool-card wide">
+            <div class="card-top">
+              <div>
+                <h3>Kalkulator Kombinatorika</h3>
+                <p>Bandingkan susunan yang memperhatikan urutan dengan pemilihan tanpa memperhatikan urutan.</p>
+              </div>
+              <span class="number">06</span>
+            </div>
+            <form id="comb-form">
+              <div class="fields">
+                <div class="field">
+                  <label for="comb-n">Nilai n</label>
+                  <input id="comb-n" inputmode="numeric" placeholder="Contoh: 5" required>
+                </div>
+                <div class="field">
+                  <label for="comb-r">Nilai r</label>
+                  <input id="comb-r" inputmode="numeric" placeholder="Contoh: 2" required>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="button primary" type="submit">Hitung permutasi & kombinasi</button>
+              </div>
+            </form>
+            <div id="comb-result" class="result" aria-live="polite"></div>
+            <p class="math-note">Syarat: n dan r bilangan bulat nonnegatif serta 0 ≤ r ≤ n.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="wrap about">
+        <div>
+          <div class="eyebrow">Sedikit tentang saya</div>
+          <h2>Rasa ingin tahu adalah awal dari pemahaman.</h2>
+        </div>
+        <div>
+          <p>
+            Saya sedang mempelajari bagaimana konsep matematika membantu menyelesaikan persoalan
+            komputasi. Melalui proyek ini, saya mencoba mengubah materi kelas menjadi alat sederhana
+            yang bisa langsung dicoba.
+          </p>
+          <p>
+            Bagian biodata ini masih berupa contoh. Silakan ganti nama, NIM, dan detail lain
+            agar sesuai dengan data diri kamu sebelum mengumpulkan tugas.
+          </p>
+          <div class="chips">
+            <span class="chip">Matematika diskrit</span>
+            <span class="chip">Logika komputasi</span>
+            <span class="chip">Belajar dengan praktik</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> [Nama Kamu] · Portofolio pembelajaran</span>
+      <span>Dibuat dengan rasa ingin tahu dan sedikit JavaScript.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
