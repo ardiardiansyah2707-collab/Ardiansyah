@@ -461,6 +461,25 @@
       font-size: .84rem;
     }
 
+    /* STATUS BENAR DAN SALAH */
+
+    .result-status {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-bottom: 10px;
+      border-radius: 7px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .5px;
+      background: #a5e0c122;
+      color: #a5e0c1;
+    }
+
+    .result.error .result-status {
+      background: #f0a88e22;
+      color: #f0a88e;
+    }
+
     /* KONVERTER */
 
     .base-results {
@@ -660,6 +679,7 @@
 <body>
 
   <!-- NAVBAR -->
+
   <header class="topbar">
     <nav class="nav wrap" aria-label="Navigasi utama">
 
@@ -681,13 +701,12 @@
   <main>
 
     <!-- HERO SECTION -->
+
     <section class="hero" id="beranda">
       <div class="wrap hero-grid">
 
         <div>
-          <div class="eyebrow">
-  
-          </div>
+          <div class="eyebrow"></div>
 
           <h1>
             Belajar matematika,<br>
@@ -712,11 +731,10 @@
         </div>
 
         <!-- BIODATA -->
+
         <aside class="profile-card" aria-label="Biodata singkat">
 
           <div class="profile-head">
-           
-
             <div>
               <h2>Ardiansyah</h2>
               <p>Sistem Informasi</p>
@@ -746,7 +764,8 @@
       </div>
     </section>
 
-    <!-- BUKTI BELAJAR DAN KALKULATOR -->
+    <!-- BUKTI BELAJAR -->
+
     <section class="section learning" id="bukti-belajar">
       <div class="wrap">
 
@@ -779,9 +798,11 @@
         </div>
 
         <!-- SEMUA KALKULATOR -->
+
         <div class="tool-grid" id="kalkulator">
 
           <!-- KALKULATOR MODULO -->
+
           <article class="tool-card">
 
             <div class="card-top">
@@ -825,6 +846,7 @@
           </article>
 
           <!-- PENGECEK KONGRUENSI -->
+
           <article class="tool-card">
 
             <div class="card-top">
@@ -874,6 +896,7 @@
           </article>
 
           <!-- KONVERTER SISTEM BILANGAN -->
+
           <article class="tool-card wide">
 
             <div class="card-top">
@@ -931,6 +954,7 @@
           </article>
 
           <!-- KOMBINATORIKA -->
+
           <article class="tool-card wide">
 
             <div class="card-top">
@@ -986,6 +1010,7 @@
     </section>
 
     <!-- TENTANG SAYA -->
+
     <section class="section" id="tentang">
       <div class="wrap about">
 
@@ -1025,29 +1050,39 @@
   </main>
 
   <!-- FOOTER -->
+
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>
-        © <span id="year"></span>
+        ©️ <span id="year"></span>
         ARDIANSYAH · Portofolio pembelajaran
       </span>
     </div>
   </footer>
 
   <!-- JAVASCRIPT -->
+
   <script>
+
     const $ = (id) => document.getElementById(id);
 
-    // MENAMPILKAN HASIL
+    // MENAMPILKAN HASIL DAN STATUS BENAR/SALAH
+
     function tampilkanHasil(id, html, error = false) {
       const elemen = $(id);
 
-      elemen.innerHTML = html;
+      const status = error
+        ? '<span class="result-status">✕ SALAH</span>'
+        : '<span class="result-status">✓ BENAR</span>';
+
+      elemen.innerHTML = status + '<br>' + html;
+
       elemen.classList.add("show");
       elemen.classList.toggle("error", error);
     }
 
     // MEMBACA BILANGAN BULAT
+
     function bacaBilanganBulat(id, nama) {
       const teks = $(id).value.trim();
 
@@ -1059,6 +1094,7 @@
     }
 
     // KALKULATOR MODULO
+
     $("mod-form").addEventListener("submit", (event) => {
       event.preventDefault();
 
@@ -1094,6 +1130,7 @@
     });
 
     // PENGECEK KONGRUENSI
+
     $("cong-form").addEventListener("submit", (event) => {
       event.preventDefault();
 
@@ -1109,7 +1146,9 @@
         const sisaA = ((a % m) + m) % m;
         const sisaB = ((b % m) + m) % m;
         const selisih = a - b;
+
         const kongruen = sisaA === sisaB;
+
         const sisaSelisih = ((selisih % m) + m) % m;
 
         tampilkanHasil(
@@ -1129,8 +1168,8 @@
             sisanya saat dibagi ${m} adalah ${sisaSelisih}.
             <br><br>
             ${kongruen
-              ? "Kesimpulan: Kedua bilangan kongruen karena memiliki sisa pembagian yang sama."
-              : "Kesimpulan: Kedua bilangan tidak kongruen karena memiliki sisa pembagian berbeda."
+              ? "Kesimpulan: Kedua bilangan BENAR kongruen karena memiliki sisa pembagian yang sama."
+              : "Kesimpulan: Kedua bilangan SALAH atau tidak kongruen karena memiliki sisa pembagian berbeda."
             }
           </span>`,
           !kongruen
@@ -1147,6 +1186,7 @@
     });
 
     // KONVERTER SISTEM BILANGAN
+
     const namaBasis = {
       2: "Biner",
       8: "Oktal",
@@ -1232,7 +1272,7 @@
 
         tampilkanHasil(
           "base-result",
-          `<strong>✓ Berhasil dikonversi.</strong>
+          `<strong>Konversi berhasil.</strong>
           <span class="steps">
             Nilai yang sama ditampilkan dalam keempat basis bilangan.
           </span>`
@@ -1249,6 +1289,7 @@
     });
 
     // KALKULATOR KOMBINATORIKA
+
     function faktorial(n) {
       let hasil = 1n;
 
@@ -1279,7 +1320,9 @@
         }
 
         const permutasi = faktorial(n) / faktorial(n - r);
-        const kombinasi = faktorial(n) / (faktorial(r) * faktorial(n - r));
+
+        const kombinasi =
+          faktorial(n) / (faktorial(r) * faktorial(n - r));
 
         tampilkanHasil(
           "comb-result",
@@ -1311,7 +1354,9 @@
     });
 
     // TAHUN OTOMATIS
+
     $("year").textContent = new Date().getFullYear();
+
   </script>
 
 </body>
