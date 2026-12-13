@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaveMate - Student Financial Planner</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #25262b;
+    color: #eeeeee;
+    padding: 35px 6%;
+}
+
+.container {
+    max-width: 1400px;
+    width: 100%;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.logo h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+.logo p {
+    color: #c0c2c7;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.header-label {
+    border: 1px solid #5a5c63;
+    padding: 10px 17px;
+    border-radius: 30px;
+    color: #dedfe2;
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg,#3b3d44,#303238);
+    border: 1px solid #505259;
+    border-radius: 22px;
+    padding: 35px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid #777a82;
+    border-radius: 50%;
+    right: -70px;
+    top: -110px;
+    opacity: .3;
+}
+
+.hero small {
+    color: #d0d1d5;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.hero h2 {
+    font-size: clamp(28px,5vw,48px);
+    margin: 18px 0;
+    letter-spacing: -2px;
+    overflow-wrap: anywhere;
+}
+
+.hero p {
+    color: #c6c8cd;
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: #32343a;
+    border: 1px solid #505259;
+    border-radius: 15px;
+    padding: 22px;
+    transition: .3s;
+    min-width: 0;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    border-color: #999da5;
+}
+
+.stat p {
+    font-size: 12px;
+    color: #c2c4c9;
+    margin-bottom: 12px;
+}
+
+.stat h3 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+/* MAIN */
+
+.main {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.main > section {
+    min-width: 0;
+}
+
+.card {
+    background: #32343a;
+    border: 1px solid #505259;
+    border-radius: 18px;
+    padding: 25px;
+    min-width: 0;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: #777b83;
+}
+
+.card-title {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #c0c2c7;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* INPUT */
+
+.input-group {
+    margin-bottom: 30px;
+    min-width: 0;
+}
+
+.input-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.input-heading h3 {
+    font-size: 15px;
+}
+
+.input-heading span {
+    color: #c2c4c9;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.input-content {
+    display: grid;
+    grid-template-columns: 145px minmax(0,1fr);
+    gap: 20px;
+    align-items: center;
+}
+
+/* WHEEL */
+
+.wheel {
+    width: 145px;
+    height: 145px;
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.wheel:active {
+    cursor: grabbing;
+}
+
+.wheel svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.wheel circle {
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round;
+}
+
+.wheel-bg {
+    stroke: #555860;
+}
+
+.wheel-progress {
+    stroke: #dedfe3;
+    transition: stroke-dasharray .08s linear;
+}
+
+.wheel-dot {
+    fill: #ffffff;
+    stroke: #aeb3bd;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 5px #ffffff);
+}
+
+.wheel-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    text-align: center;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.wheel-text strong {
+    font-size: 14px;
+    max-width: 120px;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+.wheel-text span {
+    font-size: 8px;
+    color: #c9cbd0;
+    margin-top: 9px;
+    letter-spacing: .5px;
+}
+
+/* INPUT BOX */
+
+.input-box {
+    min-width: 0;
+    width: 100%;
+}
+
+.input-box input {
+    width: 100%;
+    min-width: 0;
+    background: #25272c;
+    border: 1px solid #595c64;
+    border-radius: 10px;
+    padding: 15px 12px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    outline: none;
+}
+
+.input-box input:focus {
+    border-color: #c3c6cc;
+    box-shadow: 0 0 0 3px #ffffff12;
+}
+
+.input-box p {
+    color: #c0c2c7;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 10px 0;
+    overflow-wrap: break-word;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.controls button {
+    flex: 1;
+    padding: 11px;
+    border: 1px solid #5b5e66;
+    background: #45474e;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: .2s;
+}
+
+.controls button:hover {
+    background: #62666e;
+}
+
+/* BUTTON */
+
+.calculate {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #d5d7dc;
+    color: #292b30;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.calculate:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* SUMMARY */
+
+.summary-item {
+    background: #292b30;
+    border: 1px solid #505259;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    animation: appear .5s ease;
+    min-width: 0;
+}
+
+.summary-item p {
+    color: #c5c7cc;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.summary-item h2 {
+    font-size: clamp(18px,2vw,25px);
+    overflow-wrap: anywhere;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #505259;
+    border-radius: 20px;
+    margin-top: 17px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #d0d2d7;
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+/* CHART */
+
+.chart-card {
+    margin-top: 20px;
+}
+
+.chart-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.chart-card p {
+    font-size: 11px;
+    color: #c0c2c7;
+    margin-bottom: 20px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 230px;
+}
+
+/* MILESTONES */
+
+.milestones {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.milestones h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.milestones > p {
+    font-size: 12px;
+    color: #c0c2c7;
+    margin-bottom: 18px;
+}
+
+.milestone-list {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 14px;
+}
+
+.milestone {
+    background: #292b30;
+    border: 1px solid #505259;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: .25s;
+    min-width: 0;
+}
+
+.milestone:hover {
+    background: #3c3e45;
+    border-color: #858991;
+    transform: translateY(-3px);
+}
+
+.milestone span {
+    color: #c5c7cc;
+    font-size: 11px;
+}
+
+.milestone strong {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.empty-milestone {
+    grid-column: 1/-1;
+    color: #c0c2c7;
+    font-size: 12px;
+    padding: 15px 0;
+}
+
+/* TABLE */
+
+.history {
+    margin-top: 25px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.history-header p {
+    color: #c0c2c7;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.table-wrap {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #505259;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+thead {
+    background: #484b52;
+    position: sticky;
+    top: 0;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #44464c;
+}
+
+th {
+    color: white;
+}
+
+tbody tr {
+    transition: .2s;
+}
+
+tbody tr:hover {
+    background: #41444a;
+}
+
+tbody tr:nth-child(even) {
+    background: #35373d;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: #b0b2b8;
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .milestone-list {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:650px) {
+    body {
+        padding: 20px 4%;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    .header-label {
+        font-size: 10px;
+        padding: 8px 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .input-content {
+        grid-template-columns: 105px minmax(0,1fr);
+        gap: 12px;
+    }
+
+    .wheel {
+        width: 105px;
+        height: 105px;
+    }
+
+    .wheel-text {
+        padding: 7px;
+    }
+
+    .wheel-text strong {
+        font-size: 10px;
+    }
+
+    .wheel-text span {
+        font-size: 7px;
+        margin-top: 5px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .milestone-list {
+        grid-template-columns: 1fr;
+    }
+
+    .milestone strong {
+        font-size: 17px;
+    }
+
+    th, td {
+        padding: 12px 8px;
+        font-size: 10px;
+    }
+}
+
+@media(max-width:380px) {
+    .input-content {
+        grid-template-columns: 90px minmax(0,1fr);
+        gap: 8px;
+    }
+
+    .wheel {
+        width: 90px;
+        height: 90px;
+    }
+
+    .input-box input {
+        font-size: 14px;
+        padding: 13px 8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">
+        <h1>SaveMate.</h1>
+        <p>Student Financial Planner</p>
+    </div>
+
+    <div class="header-label">
+        PERSONAL SAVINGS
+    </div>
+</header>
+
+<section class="hero">
+    <small>TOTAL TABUNGAN KAMU</small>
+    <h2 id="heroTotal">Rp 1.925.000</h2>
+    <p id="heroDescription">
+        Perkembangan tabungan selama 365 hari.
+    </p>
+</section>
+
+<section class="stats">
+
+    <div class="stat">
+        <p>Saldo Awal</p>
+        <h3 id="statInitial">Rp 100.000</h3>
+    </div>
+
+    <div class="stat">
+        <p>Total Tabungan</p>
+        <h3 id="statSavings">Rp 1.825.000</h3>
+    </div>
+
+    <div class="stat">
+        <p>Lama Menabung</p>
+        <h3 id="statDays">365 Hari</h3>
+    </div>
+
+</section>
+
+<div class="main">
+
+<!-- PENGATURAN TABUNGAN -->
+
+<section class="card">
+
+    <h2 class="card-title">Pengaturan Tabungan</h2>
+
+    <p class="subtitle">
+        Geser roda secara bertahap atau masukkan angka secara manual.
+    </p>
+
+    <div id="inputContainer"></div>
+
+    <button class="calculate" onclick="calculateSavings()">
+        HITUNG TABUNGAN →
+    </button>
+
+</section>
+
+<!-- RINGKASAN DAN GRAFIK -->
+
+<section>
+
+    <div class="card">
+
+        <h2 class="card-title">Ringkasan Tabungan</h2>
+
+        <p class="subtitle">
+            Informasi perkembangan tabungan kamu.
+        </p>
+
+        <div class="summary-item">
+            <p>Total Saldo Akhir</p>
+            <h2 id="finalBalance">Rp 1.925.000</h2>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+        </div>
+
+        <div class="summary-item">
+            <p>Nominal Tabungan Per Hari</p>
+            <h2 id="dailySummary">Rp 5.000</h2>
+        </div>
+
+        <div class="summary-item">
+            <p>Total Uang yang Ditabung</p>
+            <h2 id="totalSaved">Rp 1.825.000</h2>
+        </div>
+
+    </div>
+
+    <div class="card chart-card">
+
+        <h3>Visualisasi Perkembangan</h3>
+
+        <p>
+            Grafik pertumbuhan saldo tabungan kamu.
+        </p>
+
+        <canvas id="savingsChart"></canvas>
+
+    </div>
+
+</section>
+
+</div>
+
+<!-- PENCAPAIAN -->
+
+<section class="card milestones">
+
+    <h3>Pencapaian Tabungan</h3>
+
+    <p>
+        Lihat perkembangan saldo berdasarkan waktu menabung.
+    </p>
+
+    <div class="milestone-list" id="milestoneList"></div>
+
+</section>
+
+<!-- RIWAYAT -->
+
+<section class="card history">
+
+    <div class="history-header">
+        <div>
+            <h2 class="card-title">Riwayat Perkembangan Saldo</h2>
+            <p>Catatan tabungan setiap hari.</p>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Hari</th>
+                    <th>Tabungan Harian</th>
+                    <th>Total Saldo</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyBody"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>SaveMate. | Simulasi Tabungan Mahasiswa</p>
+    <p>Praktik JavaScript - Sistem Informasi</p>
+</footer>
+
+</div>
+
+<script>
+
+/* FORMAT RUPIAH */
+
+function rupiah(number) {
+    return "Rp " + Math.round(number).toLocaleString("id-ID");
+}
+
+/* DATA INPUT */
+
+const settings = [
+    {
+        id: "initial",
+        title: "Saldo Awal",
+        min: 0,
+        max: 10000000,
+        step: 5000,
+        value: 100000
+    },
+    {
+        id: "daily",
+        title: "Tabungan Harian",
+        min: 0,
+        max: 1000000,
+        step: 1000,
+        value: 5000
+    },
+    {
+        id: "days",
+        title: "Jumlah Hari",
+        min: 1,
+        max: 365,
+        step: 1,
+        value: 365
+    }
+];
+
+const container = document.getElementById("inputContainer");
+
+/* MEMBUAT RODA */
+
+settings.forEach((item,index) => {
+
+    container.innerHTML += `
+
+    <div class="input-group">
+
+        <div class="input-heading">
+            <h3>${item.title}</h3>
+            <span>0${index+1} / INPUT</span>
+        </div>
+
+        <div class="input-content">
+
+            <div class="wheel" id="wheel-${item.id}">
+
+                <svg viewBox="0 0 150 150">
+
+                    <circle
+                        class="wheel-bg"
+                        cx="75" cy="75" r="59"
+                        stroke-dasharray="270 371"
+                        transform="rotate(135 75 75)"
+                    />
+
+                    <circle
+                        class="wheel-progress"
+                        id="progress-${item.id}"
+                        cx="75" cy="75" r="59"
+                        stroke-dasharray="0 371"
+                        transform="rotate(135 75 75)"
+                    />
+
+                    <circle
+                        class="wheel-dot"
+                        id="dot-${item.id}"
+                        cx="75" cy="16" r="5"
+                    />
+
+                </svg>
+
+                <div class="wheel-text">
+                    <strong id="display-${item.id}"></strong>
+                    <span>GESER RODA</span>
+                </div>
+
+            </div>
+
+            <div class="input-box">
+
+                <input
+                    type="text"
+                    id="input-${item.id}"
+                    value=""
+                    inputmode="numeric"
+                    autocomplete="off"
+                >
+
+                <p>
+                    Geser roda sedikit demi sedikit atau masukkan angka secara manual.
+                </p>
+
+                <div class="controls">
+
+                    <button onclick="changeValue('${item.id}',-1)">−</button>
+
+                    <button onclick="changeValue('${item.id}',1)">+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    `;
+
+});
+
+/* MENGATUR NILAI */
+
+function getSetting(id) {
+    return settings.find(item => item.id === id);
+}
+
+function updateValue(id,value) {
+
+    const item = getSetting(id);
+
+    value = Math.round(value / item.step) * item.step;
+
+    value = Math.max(item.min,Math.min(item.max,value));
+
+    item.value = value;
+
+    document.getElementById("input-"+id).value =
+        Math.round(value).toLocaleString("id-ID");
+
+    document.getElementById("display-"+id).textContent =
+        id === "days"
+        ? value + " Hari"
+        : rupiah(value);
+
+    updateWheel(id);
+
+}
+
+/* ANIMASI RODA */
+
+function updateWheel(id) {
+
+    const item = getSetting(id);
+
+    const percentage =
+        (item.value-item.min)/(item.max-item.min);
+
+    const circumference = 371;
+
+    const length = percentage * 270;
+
+    document.getElementById("progress-"+id)
+        .setAttribute(
+            "stroke-dasharray",
+            `${length} ${circumference}`
+        );
+
+    const angle = (135 + percentage*270) * Math.PI/180;
+
+    const x = 75 + 59*Math.cos(angle);
+
+    const y = 75 + 59*Math.sin(angle);
+
+    document.getElementById("dot-"+id)
+        .setAttribute("cx",x);
+
+    document.getElementById("dot-"+id)
+        .setAttribute("cy",y);
+
+}
+
+/* TOMBOL PLUS MINUS */
+
+function changeValue(id,direction) {
+
+    const item = getSetting(id);
+
+    updateValue(id,item.value + direction*item.step);
+
+    calculateSavings();
+
+}
+
+/* INPUT MANUAL */
+
+settings.forEach(item => {
+
+    const input = document.getElementById("input-"+item.id);
+
+    input.addEventListener("input",function() {
+
+        const value = Number(this.value.replace(/\D/g,""));
+
+        if(this.value === "") return;
+
+        updateValue(item.id,value);
+
+        calculateSavings();
+
+    });
+
+    input.addEventListener("blur",function() {
+
+        updateValue(item.id,item.value);
+
+    });
+
+});
+
+/* DRAG WHEEL */
+
+settings.forEach(item => {
+
+    const wheel = document.getElementById("wheel-"+item.id);
+
+    let active = false;
+    let previousAngle = 0;
+    let accumulated = 0;
+
+    function getAngle(event) {
+
+        const rect = wheel.getBoundingClientRect();
+
+        const x = event.clientX - rect.left - rect.width/2;
+
+        const y = event.clientY - rect.top - rect.height/2;
+
+        return Math.atan2(y,x)*180/Math.PI;
+
+    }
+
+    wheel.addEventListener("pointerdown",event => {
+
+        active = true;
+
+        previousAngle = getAngle(event);
+
+        accumulated = 0;
+
+        wheel.setPointerCapture(event.pointerId);
+
+    });
+
+    wheel.addEventListener("pointermove",event => {
+
+        if(!active) return;
+
+        const currentAngle = getAngle(event);
+
+        let difference = currentAngle-previousAngle;
+
+        if(difference > 180) difference -= 360;
+
+        if(difference < -180) difference += 360;
+
+        previousAngle = currentAngle;
+
+        accumulated += difference;
+
+        const threshold = 0.3;
+
+        if(Math.abs(accumulated) >= threshold) {
+
+            const steps = Math.trunc(accumulated/threshold);
+
+            updateValue(
+                item.id,
+                item.value + steps*item.step
+            );
+
+            accumulated -= steps*threshold;
+
+            calculateSavings();
+
+        }
+
+    });
+
+    wheel.addEventListener("pointerup",() => {
+        active = false;
+    });
+
+    wheel.addEventListener("pointercancel",() => {
+        active = false;
+    });
+
+});
+
+/* GRAFIK */
+
+function drawChart(data) {
+
+    const canvas = document.getElementById("savingsChart");
+
+    const ctx = canvas.getContext("2d");
+
+    const width = canvas.clientWidth;
+
+    const height = 230;
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = width*ratio;
+
+    canvas.height = height*ratio;
+
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+
+    ctx.clearRect(0,0,width,height);
+
+    if(!data.length) return;
+
+    const left = 12;
+    const right = width-12;
+    const top = 15;
+    const bottom = height-25;
+
+    const max = Math.max(...data.map(item=>item.balance),1);
+
+    const points = data.map((item,index) => {
+
+        const x = left +
+            (index/Math.max(data.length-1,1))*(right-left);
+
+        const y = bottom -
+            (item.balance/max)*(bottom-top);
+
+        return {
+            x,
+            y,
+            day: item.day,
+            balance: item.balance
+        };
+
+    });
+
+    /* GRID */
+
+    ctx.strokeStyle = "rgba(210,213,220,0.13)";
+    ctx.lineWidth = 1;
+
+    for(let i=0;i<4;i++) {
+
+        const y = top+i*((bottom-top)/3);
+
+        ctx.beginPath();
+        ctx.moveTo(left,y);
+        ctx.lineTo(right,y);
+        ctx.stroke();
+
+    }
+
+    /* AREA */
+
+    ctx.beginPath();
+    ctx.moveTo(points[0].x,bottom);
+    ctx.lineTo(points[0].x,points[0].y);
+
+    for(let i=0;i<points.length-1;i++) {
+
+        const current = points[i];
+        const next = points[i+1];
+
+        const middleX = (current.x+next.x)/2;
+        const middleY = (current.y+next.y)/2;
+
+        ctx.quadraticCurveTo(
+            current.x,
+            current.y,
+            middleX,
+            middleY
+        );
+
+    }
+
+    const last = points[points.length-1];
+
+    ctx.lineTo(last.x,last.y);
+    ctx.lineTo(last.x,bottom);
+    ctx.closePath();
+
+    const gradient = ctx.createLinearGradient(0,top,0,bottom);
+
+    gradient.addColorStop(0,"rgba(215,218,225,0.28)");
+    gradient.addColorStop(1,"rgba(215,218,225,0.01)");
+
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    /* GARIS UTAMA */
+
+    ctx.beginPath();
+    ctx.moveTo(points[0].x,points[0].y);
+
+    for(let i=0;i<points.length-1;i++) {
+
+        const current = points[i];
+        const next = points[i+1];
+
+        const middleX = (current.x+next.x)/2;
+        const middleY = (current.y+next.y)/2;
+
+        ctx.quadraticCurveTo(
+            current.x,
+            current.y,
+            middleX,
+            middleY
+        );
+
+    }
+
+    ctx.lineTo(last.x,last.y);
+
+    ctx.strokeStyle = "#e0e1e5";
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.stroke();
+
+    /* TITIK AKHIR */
+
+    ctx.beginPath();
+    ctx.arc(last.x,last.y,4.5,0,Math.PI*2);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(last.x,last.y,8,0,Math.PI*2);
+
+    ctx.strokeStyle = "rgba(230,230,230,0.4)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    /* LABEL HARI */
+
+    ctx.fillStyle = "#bfc1c7";
+    ctx.font = "10px Arial";
+    ctx.textAlign = "left";
+
+    ctx.fillText("Hari 1",left,bottom+17);
+
+    ctx.textAlign = "right";
+
+    ctx.fillText("Hari "+data.length,right,bottom+17);
+
+}
+
+/* SIMULASI TABUNGAN */
+
+function calculateSavings() {
+
+    const initial = getSetting("initial").value;
+
+    const daily = getSetting("daily").value;
+
+    const days = getSetting("days").value;
+
+    let balance = initial;
+
+    let data = [];
+
+    let rows = "";
+
+    for(let day=1;day<=days;day++) {
+
+        balance += daily;
+
+        data.push({
+            day: day,
+            balance: balance
+        });
+
+        rows += `
+
+        <tr>
+            <td>${day}</td>
+            <td>${rupiah(daily)}</td>
+            <td>${rupiah(balance)}</td>
+        </tr>
+
+        `;
+
+    }
+
+    const totalSavings = daily*days;
+
+    /* UPDATE INFORMASI */
+
+    document.getElementById("heroTotal").textContent =
+        rupiah(balance);
+
+    document.getElementById("heroDescription").textContent =
+        "Perkembangan tabungan selama "+days+" hari.";
+
+    document.getElementById("statInitial").textContent =
+        rupiah(initial);
+
+    document.getElementById("statSavings").textContent =
+        rupiah(totalSavings);
+
+    document.getElementById("statDays").textContent =
+        days+" Hari";
+
+    document.getElementById("finalBalance").textContent =
+        rupiah(balance);
+
+    document.getElementById("dailySummary").textContent =
+        rupiah(daily);
+
+    document.getElementById("totalSaved").textContent =
+        rupiah(totalSavings);
+
+    /* PROGRESS */
+
+    const target = balance > 0 ? balance : 1;
+
+    const percentage = Math.min(
+        (totalSavings/target)*100,
+        100
+    );
+
+    document.getElementById("progress").style.width =
+        percentage+"%";
+
+    /* TABEL */
+
+    document.getElementById("historyBody").innerHTML =
+        rows;
+
+    /* GRAFIK */
+
+    drawChart(data);
+
+    /* PENCAPAIAN */
+
+    const milestones = [30,90,180,365];
+
+    let milestoneHTML = "";
+
+    milestones.forEach(day => {
+
+        if(day <= days) {
+
+            milestoneHTML += `
+
+            <div class="milestone">
+
+                <span>PENCAPAIAN HARI KE-${day}</span>
+
+                <strong>${rupiah(initial+daily*day)}</strong>
+
+            </div>
+
+            `;
+
+        }
+
+    });
+
+    if(milestoneHTML === "") {
+
+        milestoneHTML = `
+            <div class="empty-milestone">
+                Belum ada pencapaian. Coba tambah jumlah hari menabung.
+            </div>
+        `;
+
+    }
+
+    document.getElementById("milestoneList").innerHTML =
+        milestoneHTML;
+
+}
+
+/* NILAI AWAL */
+
+settings.forEach(item => {
+    updateValue(item.id,item.value);
+});
+
+calculateSavings();
+
+window.addEventListener("resize",calculateSavings);
+
+</script>
+
+</body>
+</html>
