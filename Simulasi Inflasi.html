@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi Inflasi Buku</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5fa;
+    color: #252b3b;
+    padding: 25px;
+}
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+/* HEADER */
+header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #252d55, #5655a5, #7771c9);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+header h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+}
+header p {
+    color: #e2e3ff;
+    line-height: 1.6;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+.badge {
+    display: inline-block;
+    background: #ffffff25;
+    padding: 8px 13px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    position: relative;
+    z-index: 2;
+}
+.orbit {
+    position: absolute;
+    border: 1px solid #ffffff30;
+    border-radius: 50%;
+    animation: rotate 12s linear infinite;
+}
+.orbit.one {
+    width: 220px;
+    height: 220px;
+    right: 50px;
+    top: -75px;
+}
+.orbit.two {
+    width: 130px;
+    height: 130px;
+    right: 95px;
+    top: -30px;
+    animation-direction: reverse;
+}
+.orbit::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #ffbd91;
+    border-radius: 50%;
+    top: 25px;
+    left: 20px;
+    box-shadow: 0 0 15px #ffbd91;
+}
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+/* CARD */
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px #252d5509;
+    animation: appear .7s ease both;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+/* INPUT */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #687087;
+}
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e0e3ee;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    transition: .3s;
+}
+input:focus {
+    border-color: #7771c9;
+    box-shadow: 0 0 0 3px #7771c920;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #5555a5, #8580d8);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px #7771c940;
+}
+/* SUMMARY */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+.summary-box {
+    padding: 21px;
+    border-radius: 13px;
+    background: #f5f5fc;
+    border-left: 4px solid #7771c9;
+    transition: .3s;
+}
+.summary-box:hover {
+    transform: translateY(-5px);
+}
+.summary-box:nth-child(2) {
+    border-color: #e99a79;
+    background: #fff7f3;
+}
+.summary-box:nth-child(3) {
+    border-color: #4b9cbd;
+    background: #f1f9fc;
+}
+.summary-box p {
+    font-size: 12px;
+    color: #737b91;
+    margin-bottom: 10px;
+}
+.summary-box h3 {
+    font-size: 20px;
+    color: #45447f;
+}
+/* CHART */
+.chart-info {
+    color: #81889a;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+.chart-container {
+    width: 100%;
+    position: relative;
+}
+canvas {
+    width: 100%;
+    height: 340px;
+    display: block;
+}
+/* TABLE */
+.table-container {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #eceef4;
+    font-size: 13px;
+}
+th {
+    background: #f0f0fa;
+    color: #4e4d8d;
+}
+tr:hover {
+    background: #f8f8ff;
+}
+/* ANALYSIS */
+.analysis {
+    background: #f2f1fc;
+    padding: 19px;
+    border-radius: 11px;
+    line-height: 1.8;
+    font-size: 14px;
+    border-left: 4px solid #7771c9;
+}
+footer {
+    text-align: center;
+    color: #969bad;
+    font-size: 12px;
+    padding: 15px;
+}
+@media (max-width: 650px) {
+    body {
+        padding: 13px;
+    }
+    header {
+        padding: 25px;
+    }
+    header h1 {
+        font-size: 23px;
+    }
+    .input-grid,
+    .summary {
+        grid-template-columns: 1fr;
+    }
+    .orbit.one {
+        right: -100px;
+    }
+    .orbit.two {
+        right: -55px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+    <div class="orbit one"></div>
+    <div class="orbit two"></div>
+<div class="badge">✦ SMART INFLATION SIMULATOR</div>
+<h1>Simulasi Inflasi Buku 📊</h1>
+<p>
+    Simulasi perubahan harga buku akibat inflasi setiap tahun
+    serta pengaruhnya terhadap daya beli uang.
+</p>
+</header>
+<section class="card">
+    <h2>⚙️ Pengaturan Simulasi</h2>
+<div class="input-grid">
+    <div>
+        <label>Uang yang dimiliki (Rp)</label>
+        <input type="number" id="uang" value="100000" min="1">
+    </div>
+    <div>
+        <label>Harga buku tahun 2025 (Rp)</label>
+        <input type="number" id="hargaAwal" value="13250" min="1">
+    </div>
+    <div>
+        <label>Inflasi per tahun (%)</label>
+        <input type="number" id="inflasi" value="5" min="0" step="0.1">
+    </div>
+    <div>
+        <label>Tahun akhir simulasi</label>
+        <input type="number" id="tahunAkhir" value="2035" min="2025">
+    </div>
+</div>
+<button onclick="hitungSimulasi()">▶ Jalankan Simulasi</button>
+</section>
+<section class="card">
+    <h2>📌 Hasil Simulasi Terakhir</h2>
+<div class="summary">
+    <div class="summary-box">
+        <p>Harga Buku Terakhir</p>
+        <h3 id="hasilHarga">-</h3>
+    </div>
+    <div class="summary-box">
+        <p>Jumlah Buku yang Bisa Dibeli</p>
+        <h3 id="hasilJumlah">-</h3>
+    </div>
+    <div class="summary-box">
+        <p>Sisa Uang</p>
+        <h3 id="hasilSisa">-</h3>
+    </div>
+</div>
+</section>
+<section class="card">
+    <h2>📊 Grafik Perkembangan Harga Buku</h2>
+<p class="chart-info">
+    Grafik batang animasi perubahan harga buku setiap tahun.
+</p>
+<div class="chart-container">
+    <canvas id="grafik"></canvas>
+</div>
+</section>
+<section class="card">
+    <h2>📋 Tabel Simulasi Tahunan</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Tahun</th>
+                <th>Harga Buku</th>
+                <th>Jumlah Buku</th>
+                <th>Sisa Uang</th>
+                <th>Daya Beli</th>
+            </tr>
+        </thead>
+        <tbody id="isiTabel"></tbody>
+    </table>
+</div>
+</section>
+<section class="card">
+    <h2>💡 Analisis Hasil</h2>
+    <div class="analysis" id="analisis">
+        Hasil analisis akan muncul setelah simulasi dihitung.
+    </div>
+</section>
+<footer>
+    Simulasi Inflasi Buku | Pembelajaran Sistem Informasi
+</footer>
+</div>
+<script>
+let dataSimulasi = [];
+let grafikFrame = null;
+let waktuMulai = null;
+function rupiah(angka) {
+    return "Rp" + Math.round(angka).toLocaleString("id-ID");
+}
+function hitungSimulasi() {
+    const uang = Number(document.getElementById("uang").value);
+    const hargaAwal = Number(document.getElementById("hargaAwal").value);
+    const inflasi = Number(document.getElementById("inflasi").value) / 100;
+    const tahunAkhir = Number(document.getElementById("tahunAkhir").value);
+    if (
+        !Number.isFinite(uang) ||
+        !Number.isFinite(hargaAwal) ||
+        !Number.isFinite(inflasi) ||
+        uang <= 0 ||
+        hargaAwal <= 0 ||
+        inflasi < 0 ||
+        tahunAkhir < 2025 ||
+        tahunAkhir > 2100 ||
+        !Number.isInteger(tahunAkhir)
+    ) {
+        alert("Masukkan angka yang valid. Tahun akhir antara 2025 sampai 2100.");
+        return;
+    }
+    dataSimulasi = [];
+    for (let tahun = 2025; tahun <= tahunAkhir; tahun++) {
+        const harga = hargaAwal * Math.pow(1 + inflasi, tahun - 2025);
+        const jumlah = Math.floor(uang / harga);
+        const sisa = uang - jumlah * harga;
+        const dayaBeli = (hargaAwal / harga) * 100;
+        dataSimulasi.push({
+            tahun,
+            harga,
+            jumlah,
+            sisa,
+            dayaBeli
+        });
+    }
+    tampilkanRingkasan();
+    tampilkanTabel();
+    tampilkanAnalisis();
+    gambarGrafik();
+}
+function tampilkanRingkasan() {
+    const terakhir = dataSimulasi[dataSimulasi.length - 1];
+    document.getElementById("hasilHarga").textContent =
+        rupiah(terakhir.harga);
+    document.getElementById("hasilJumlah").textContent =
+        terakhir.jumlah + " buku";
+    document.getElementById("hasilSisa").textContent =
+        rupiah(terakhir.sisa);
+}
+function tampilkanTabel() {
+    const tabel = document.getElementById("isiTabel");
+    tabel.innerHTML = "";
+    dataSimulasi.forEach(item => {
+        const baris = document.createElement("tr");
+        baris.innerHTML = `
+            <td>${item.tahun}</td>
+            <td>${rupiah(item.harga)}</td>
+            <td>${item.jumlah} buku</td>
+            <td>${rupiah(item.sisa)}</td>
+            <td>${item.dayaBeli.toFixed(2)}%</td>
+        `;
+        tabel.appendChild(baris);
+    });
+}
+function tampilkanAnalisis() {
+    const pertama = dataSimulasi[0];
+    const terakhir = dataSimulasi[dataSimulasi.length - 1];
+    const kenaikan =
+        ((terakhir.harga - pertama.harga) / pertama.harga) * 100;
+    document.getElementById("analisis").innerHTML = `
+        Berdasarkan simulasi dari tahun <b>${pertama.tahun}</b>
+        sampai <b>${terakhir.tahun}</b>, harga buku mengalami kenaikan
+        dari <b>${rupiah(pertama.harga)}</b> menjadi
+        <b>${rupiah(terakhir.harga)}</b>.
+        <br><br>
+        Harga buku meningkat sekitar <b>${kenaikan.toFixed(2)}%</b>.
+        Dengan jumlah uang yang tetap, kemampuan membeli buku
+        menjadi semakin berkurang akibat inflasi.
+    `;
+}
+function gambarGrafik() {
+    const canvas = document.getElementById("grafik");
+    const ctx = canvas.getContext("2d");
+    if (grafikFrame) {
+        cancelAnimationFrame(grafikFrame);
+    }
+    const lebar = canvas.clientWidth;
+    const tinggi = 340;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = lebar * dpr;
+    canvas.height = tinggi * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const kiri = 55;
+    const kanan = 20;
+    const atas = 35;
+    const bawah = 55;
+    const areaLebar = lebar - kiri - kanan;
+    const areaTinggi = tinggi - atas - bawah;
+    const hargaMaks = Math.max(...dataSimulasi.map(d => d.harga)) * 1.2;
+    const jarak = areaLebar / dataSimulasi.length;
+    const lebarBatang = Math.min(38, jarak * 0.58);
+    const warna = [
+        "#7771c9",
+        "#4b9cbd",
+        "#e99a79",
+        "#8d83ce",
+        "#55a6a0"
+    ];
+    const mulai = performance.now();
+    const durasi = 1800;
+    function animasi(waktu) {
+        const progres = Math.min((waktu - mulai) / durasi, 1);
+        ctx.clearRect(0, 0, lebar, tinggi);
+        // Garis bantu grafik
+        for (let i = 0; i <= 4; i++) {
+            const y = atas + (areaTinggi / 4) * i;
+            ctx.beginPath();
+            ctx.moveTo(kiri, y);
+            ctx.lineTo(lebar - kanan, y);
+            ctx.strokeStyle = "#eceef5";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            const nilai = hargaMaks * (1 - i / 4);
+            ctx.fillStyle = "#8b91a2";
+            ctx.font = "10px Arial";
+            ctx.textAlign = "right";
+            ctx.fillText(
+                Math.round(nilai / 1000) + "k",
+                kiri - 10,
+                y + 4
+            );
+        }
+        // Animasi batang satu per satu
+        dataSimulasi.forEach((item, index) => {
+            const bagian = Math.max(
+                0,
+                Math.min(1, (progres * 1.5) - (index * 0.045))
+            );
+            // Efek memantul
+            const pantulan = 1 - Math.pow(1 - bagian, 3);
+            const tinggiBatang = (item.harga / hargaMaks) * areaTinggi;
+            const tinggiAnimasi = tinggiBatang * pantulan;
+            const x = kiri + index * jarak + (jarak - lebarBatang) / 2;
+            const y = atas + areaTinggi - tinggiAnimasi;
+            const gradien = ctx.createLinearGradient(
+                0, y, 0, atas + areaTinggi
+            );
+            gradien.addColorStop(0, warna[index % warna.length]);
+            gradien.addColorStop(1, "#d9d8f2");
+            ctx.fillStyle = gradien;
+            ctx.beginPath();
+            ctx.roundRect(
+                x,
+                y,
+                lebarBatang,
+                tinggiAnimasi,
+                [8, 8, 2, 2]
+            );
+            ctx.fill();
+            // Kilau kecil pada bagian atas batang
+            if (bagian > 0.9) {
+                ctx.fillStyle = "#ffffff85";
+                ctx.fillRect(x + 5, y + 5, lebarBatang - 10, 3);
+            }
+            // Label tahun
+            ctx.fillStyle = "#646c80";
+            ctx.font = "10px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText(
+                item.tahun,
+                x + lebarBatang / 2,
+                atas + areaTinggi + 22
+            );
+            // Harga muncul setelah batang selesai
+            if (bagian >= 1) {
+                ctx.fillStyle = "#45447f";
+                ctx.font = "10px Arial";
+                ctx.fillText(
+                    Math.round(item.harga / 1000) + "k",
+                    x + lebarBatang / 2,
+                    y - 8
+                );
+            }
+        });
+        // Garis cahaya bergerak melintasi grafik
+        if (progres < 1) {
+            const posisi = kiri + progres * areaLebar;
+            const cahaya = ctx.createLinearGradient(
+                posisi - 35, 0, posisi + 35, 0
+            );
+            cahaya.addColorStop(0, "#7771c900");
+            cahaya.addColorStop(0.5, "#7771c955");
+            cahaya.addColorStop(1, "#7771c900");
+            ctx.fillStyle = cahaya;
+            ctx.fillRect(
+                Math.max(kiri, posisi - 35),
+                atas,
+                70,
+                areaTinggi
+            );
+        }
+        // Titik bergerak di bagian atas grafik
+        const titikX = kiri + ((waktu / 12) % areaLebar);
+        const titikY = atas + 10 + Math.sin(waktu / 180) * 7;
+        ctx.beginPath();
+        ctx.arc(titikX, titikY, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#e99a79";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(titikX, titikY, 8, 0, Math.PI * 2);
+        ctx.strokeStyle = "#e99a7950";
+        ctx.stroke();
+        if (progres < 1) {
+            grafikFrame = requestAnimationFrame(animasi);
+        } else {
+            grafikFrame = null;
+        }
+    }
+    grafikFrame = requestAnimationFrame(animasi);
+}
+window.onload = hitungSimulasi;
+window.addEventListener("resize", () => {
+    if (dataSimulasi.length > 0) {
+        gambarGrafik();
+    }
+});
+</script>
+</body>
+</html>
